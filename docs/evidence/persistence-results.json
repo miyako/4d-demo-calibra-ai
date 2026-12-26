@@ -1,0 +1,31 @@
+{
+	"counts": {
+		"customers": 3,
+		"technicians": 3,
+		"standards": 6,
+		"procedures": 4,
+		"instruments": 6,
+		"calibrations": 8,
+		"measurements": 40,
+		"certificates": 5
+	},
+	"seedSecondStart": {
+		"seeded": false,
+		"reason": "Calibration jobs already exist. The seed was not applied again and no data was changed.",
+		"countsAfter": {
+			"customers": 3,
+			"technicians": 3,
+			"standards": 6,
+			"procedures": 4,
+			"instruments": 6,
+			"calibrations": 8,
+			"measurements": 40,
+			"certificates": 5
+		}
+	},
+	"job0412Status": "certified",
+	"certificate0004Present": true,
+	"certificate0004Job": "JOB-2026-0412",
+	"countsUnchanged": true,
+	"checkedAt": "2026-12-27T00:00:00 08:49:42"
+}

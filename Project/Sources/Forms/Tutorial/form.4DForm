@@ -1,0 +1,85 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 520,
+	"height": 300,
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": ["onLoad"],
+	"windowTitle": "Calibra tutorial",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tutTitle": {
+					"type": "text",
+					"left": 20,
+					"top": 16,
+					"width": 480,
+					"height": 26,
+					"text": ""
+				},
+				"tutBody": {
+					"type": "text",
+					"left": 20,
+					"top": 52,
+					"width": 480,
+					"height": 150,
+					"text": ""
+				},
+				"tutBack": {
+					"type": "button",
+					"left": 20,
+					"top": 240,
+					"width": 90,
+					"height": 28,
+					"text": "Back",
+					"method": "ObjectMethods/tutBack.4dm",
+					"events": ["onClick"]
+				},
+				"tutNext": {
+					"type": "button",
+					"left": 232,
+					"top": 240,
+					"width": 90,
+					"height": 28,
+					"text": "Next",
+					"method": "ObjectMethods/tutNext.4dm",
+					"events": ["onClick"]
+				},
+				"tutRestart": {
+					"type": "button",
+					"left": 330,
+					"top": 240,
+					"width": 80,
+					"height": 28,
+					"text": "Start over",
+					"method": "ObjectMethods/tutRestart.4dm",
+					"events": ["onClick"]
+				},
+				"tutClose": {
+					"type": "button",
+					"left": 420,
+					"top": 240,
+					"width": 80,
+					"height": 28,
+					"text": "Close",
+					"method": "ObjectMethods/tutClose.4dm",
+					"events": ["onClick"]
+				}
+			}
+		}
+	]
+}

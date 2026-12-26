@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import acceptance from "../../../docs/evidence/acceptance-results.json";
+
+const base = import.meta.env.BASE_URL;
+---
+<Base
+	title="Calibra · brochure"
+	description="A three-page brochure for Calibra, a native 4D calibration laboratory demo. Print it or save it as PDF."
+>
+	<main class="sheets" id="main">
+		<section class="sheet cover" aria-label="Cover">
+			<img class="cover-img" src={`${base}images/brochure-cover.webp`} alt="A navy calibration dial with concentric green, amber and red tolerance bands." width="1728" height="2304" />
+			<div class="cover-text">
+				<p class="kicker">Native 4D desktop demo</p>
+				<h1>Calibra</h1>
+				<p class="sub">Traceable calibration, from the job to the certificate.</p>
+			</div>
+		</section>
+
+		<section class="sheet" aria-labelledby="b2">
+			<p class="kicker">What the laboratory gets</p>
+			<h2 id="b2">One workbench for instruments, standards and certificates.</h2>
+			<div class="two">
+				<div>
+					<h3>Calibration workbench</h3>
+					<p>A job list with live outcomes. Readings are entered point by point and checked against the instrument range and the job status before they are saved.</p>
+					<h3>Instrument history</h3>
+					<p>Jobs, certificates and due dates stay linked to each serial number. A voided job is kept, never deleted.</p>
+				</div>
+				<div>
+					<h3>Measurement uncertainty</h3>
+					<p>Combined standard uncertainty from the reference standard and the display resolution, expanded with coverage factor k = 2. Each point gets a pass, fail or guard-band decision.</p>
+					<h3>Controlled certificates</h3>
+					<p>A certificate is issued only when every point has a reading, every reference is in date and no point falls in the guard band. The certificate number, the status and the next due date are saved in one transaction.</p>
+				</div>
+			</div>
+			<ol class="flow">
+				<li>Choose the job</li><li>Enter readings</li><li>Check the references</li><li>Decide each point</li><li>Issue the certificate</li>
+			</ol>
+			<img class="fig" src={`${base}images/traceability-chain.webp`} alt="Five nested hexagonal reference standards linked by amber lines, from a primary reference to a working instrument." width="1152" height="864" />
+		</section>
+
+		<section class="sheet" aria-labelledby="b3">
+			<p class="kicker">Proof and boundaries</p>
+			<h2 id="b3">Checked by running it, not by describing it.</h2>
+			<ul class="proof">
+				<li><strong>{acceptance.passed} of {acceptance.total}</strong> acceptance checks pass on a fresh database, including rejected invalid input and a rolled-back certificate write.</li>
+				<li>Data survives a restart. A second start does not repeat the seed.</li>
+				<li>The project compiles headlessly with tool4d 21.3 LTS.</li>
+				<li>Each issued certificate prints to a PDF from its stored snapshot.</li>
+			</ul>
+			<h3>Still open</h3>
+			<ul class="later">
+				<li>Open-Meteo ambient conditions (field present, request not yet sent)</li>
+				<li>Scripted click-through of the interface</li>
+				<li>Localisation of the interface strings</li>
+			</ul>
+			<p class="contact">Online: <span class="mono">miyako.github.io/4d-demo-calibra-ai</span> · Source: <span class="mono">github.com/miyako/4d-demo-calibra-ai</span></p>
+			<figure class="shot">
+				<img src={`${base}images/runtime-workbench.png`} alt="Screenshot of the running Calibra workbench with calibration jobs and their outcomes." width="1120" height="700" />
+				<figcaption>Runtime capture from 4D 21.3 LTS after the first launch.</figcaption>
+			</figure>
+			<p class="fine">Calibra uses synthetic data only. It is a demonstration, not a certified laboratory information system.</p>
+		</section>
+	</main>
+</Base>
+
+<style>
+	@page { size: A4; margin: 0; }
+	.sheets { display: grid; gap: 2rem; padding: 2rem 0; justify-items: center; }
+	.sheet { width: 210mm; height: 297mm; background: #fffdf8; box-shadow: 0 10px 30px rgba(10, 24, 40, 0.15); padding: 18mm 18mm; position: relative; overflow: hidden; }
+	.kicker { font-size: 9pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal-deep); font-weight: 650; margin: 0 0 6mm; }
+	h2 { font-size: 22pt; }
+	h3 { font-size: 12pt; margin-top: 5mm; }
+	p, li { font-size: 10.5pt; line-height: 1.5; }
+	.cover { padding: 0; background: var(--navy-900); }
+	.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.cover-text { position: absolute; left: 18mm; right: 18mm; top: 18mm; color: #fff7e6; }
+	.cover-text .kicker { color: var(--amber-soft); }
+	.cover h1 { font-size: 56pt; color: #fff7e6; margin: 0 0 4mm; }
+	.cover .sub { font-size: 15pt; color: #e6edf4; }
+	.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+	.flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin-top: 8mm; counter-reset: s; }
+	.flow li { border-top: 3px solid var(--teal); padding-top: 2mm; font-weight: 650; font-size: 9.5pt; color: var(--navy-800); }
+	.proof li { margin-bottom: 3mm; }
+	.later li { color: var(--ink-soft); }
+	.contact { margin-top: 10mm; font-size: 10pt; }
+	.fig { width: 100%; height: auto; max-height: 92mm; object-fit: contain; margin-top: 10mm; border-radius: 3mm; }
+	.shot { margin: 8mm 0 0; }
+	.shot img { width: 100%; height: auto; border-radius: 3mm; border: 0.3mm solid #d7cdb8; }
+	.shot figcaption { font-size: 8.5pt; color: var(--ink-soft); margin-top: 2mm; }
+	.fine { font-size: 8.5pt; color: var(--ink-soft); margin-top: 8mm; }
+	@media print {
+		body { background: #fff; }
+		.sheets { padding: 0; gap: 0; display: block; }
+		.sheet { box-shadow: none; page-break-after: always; break-after: page; }
+		.skip { display: none; }
+	}
+</style>

@@ -1,0 +1,154 @@
+---
+import Base from "../layouts/Base.astro";
+// Evidence comes from the test run in the repository, not from hand-typed numbers.
+import acceptance from "../../../docs/evidence/acceptance-results.json";
+import persistence from "../../../docs/evidence/persistence-results.json";
+
+const base = import.meta.env.BASE_URL;
+const counts = acceptance.seed.counts;
+const flow = [
+	["Choose the job", "Pick an instrument, its procedure and the technician. The job opens as an open record."],
+	["Enter readings", "Each reading is checked against the instrument range and the job status before it is saved."],
+	["Check the references", "Every reference standard used must still be in date on the calibration date."],
+	["Decide each point", "Pass, fail or guard band, from the expanded uncertainty and the tolerance."],
+	["Issue the certificate", "A sequential number, the status change and the next due date are written in one transaction."],
+];
+const features = [
+	["Calibration workbench", "A job list with live outcomes, and a point grid where readings are entered, validated and saved one by one."],
+	["Instrument history", "Jobs, certificates and due dates stay linked to each serial number. A voided job is kept for the record."],
+	["Measurement uncertainty", "Combined standard uncertainty from the reference standard and the display resolution, expanded with k = 2."],
+	["Controlled certificates", "Certified records are never changed. Corrections need a new job, so history is never overwritten."],
+];
+---
+<Base
+	title="Calibra · traceable calibration, from job to certificate"
+	description="Calibra is a native 4D desktop demo for a scientific calibration laboratory: instruments, reference standards, uncertainty and controlled certificates."
+>
+	<header class="hero" id="top">
+		<div class="wrap hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow">4D desktop demo · calibration laboratory</p>
+				<h1>Calibration you can trace, from the bench to the certificate.</h1>
+				<p class="lede">
+					Calibra keeps instruments, reference standards, revision-controlled procedures and measurement
+					uncertainty in one native 4D application. It issues a numbered certificate only when every rule is met.
+				</p>
+				<div class="cta">
+					<a class="btn btn-primary" href="#workbench">See the workbench</a>
+					<a class="btn btn-ghost" href={`${base}brochure/`}>Read the brochure</a>
+				</div>
+			</div>
+			<figure class="hero-art">
+				<img src={`${base}images/hero-calibration-bench.png`} alt="A brass pressure gauge in the foreground, with reference standards receding along a thin amber line of traceability on a navy grid." width="1360" height="768" />
+			</figure>
+		</div>
+	</header>
+
+	<main id="main">
+		<section class="band" aria-labelledby="evidence-title">
+			<div class="wrap">
+				<p class="eyebrow">Verified, not claimed</p>
+				<h2 id="evidence-title">Every number here comes from a run.</h2>
+				<dl class="stats">
+					<div><dt>Acceptance checks</dt><dd>{acceptance.passed}<span> of {acceptance.total} passed</span></dd></div>
+					<div><dt>Tables and relations</dt><dd>8<span> tables, 7 relations</span></dd></div>
+					<div><dt>Seeded records</dt><dd>{counts.measurements}<span> measurement points</span></dd></div>
+					<div><dt>Survives a restart</dt><dd>{persistence.countsUnchanged ? "Yes" : "No"}<span> seed not repeated</span></dd></div>
+				</dl>
+				<p class="muted small">
+					Source: <a href="https://github.com/miyako/4d-demo-calibra-ai/tree/main/docs/evidence">docs/evidence</a>
+					(acceptance and persistence results from <span class="mono">scripts/verify.sh</span>).
+				</p>
+			</div>
+		</section>
+
+		<section class="features wrap" aria-labelledby="features-title">
+			<p class="eyebrow">What it does</p>
+			<h2 id="features-title">Four things a calibration lab needs to get right.</h2>
+			<ul class="cards">
+				{features.map(([title, text]) => (
+					<li class="card"><h3>{title}</h3><p>{text}</p></li>
+				))}
+			</ul>
+		</section>
+
+		<section class="flow" aria-labelledby="flow-title">
+			<div class="wrap">
+				<p class="eyebrow">How a certificate is issued</p>
+				<h2 id="flow-title">Five steps. The last one is the only one that writes a certificate.</h2>
+				<ol class="steps">
+					{flow.map(([title, text], i) => (
+						<li><span class="num" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section class="workbench wrap" id="workbench" aria-labelledby="workbench-title">
+			<p class="eyebrow">The application</p>
+			<h2 id="workbench-title">The calibration workbench, running on seeded data.</h2>
+			<figure class="shot">
+				<img src={`${base}images/runtime-workbench.png`} alt="Screenshot of the Calibra workbench: a list of calibration jobs with instrument, status, readings and outcome, and an empty point grid waiting for a selection." width="1120" height="700" loading="lazy" />
+				<figcaption>
+					Runtime capture from 4D 21.3 LTS, taken inside the running application after the first launch seeded a fresh
+					data file. Outcomes come from the entity rules, not from the interface.
+				</figcaption>
+			</figure>
+			<div class="status">
+				<h3>Built, and what is still open</h3>
+				<ul>
+					<li>Built: a guided five-step tutorial (Tutorial button) that resumes where you left it.</li>
+					<li>Built: a certificate PDF for each issued certificate, printed from its stored snapshot.</li>
+					<li>Open: Open-Meteo ambient conditions. The field exists, but no request is sent yet.</li>
+					<li>Open: a scripted click-through of the interface. Rules are tested directly; the window is checked by capture, not by clicking.</li>
+				</ul>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<div class="wrap foot-row">
+			<p>Calibra is a demonstration with synthetic data. It is not a certified laboratory information system.</p>
+			<p><a href="https://github.com/miyako/4d-demo-calibra-ai">Source on GitHub</a> · <a href={`${base}brochure/`}>Brochure</a></p>
+		</div>
+	</footer>
+</Base>
+
+<style>
+	.hero { background: linear-gradient(160deg, var(--navy-900), var(--navy-800) 60%, var(--navy-700)); color: #f2ece0; padding: clamp(3rem, 7vw, 6rem) 0; }
+	.hero h1 { color: #fff7e6; }
+	.hero .eyebrow { color: var(--amber-soft); }
+	.hero-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.05fr 1fr; align-items: center; }
+	.lede { font-size: 1.12rem; color: #d9e2ec; max-width: 58ch; }
+	.cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+	.cta .btn-ghost { color: #f2ece0; }
+	.hero-art { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+	.band { padding: clamp(2.5rem, 5vw, 4rem) 0; background: var(--paper-deep); }
+	.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; padding: 0; }
+	.stats div { background: #fffdf8; border-radius: var(--radius); padding: 1.1rem 1.2rem; border-top: 4px solid var(--teal); }
+	.stats dt { font-size: 0.85rem; color: var(--ink-soft); }
+	.stats dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 2.1rem; color: var(--navy-900); }
+	.stats dd span { display: block; font-family: var(--font-body); font-size: 0.85rem; color: var(--ink-soft); }
+	.small { font-size: 0.9rem; }
+	.features, .workbench { padding: clamp(3rem, 6vw, 5rem) 0; }
+	.cards { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+	.card { background: #fffdf8; border-radius: var(--radius); padding: 1.4rem; border: 1px solid #e4dccb; }
+	.card h3 { color: var(--navy-800); }
+	.card p { color: var(--ink-soft); margin: 0; }
+	.flow { background: var(--navy-800); color: #e6edf4; padding: clamp(3rem, 6vw, 5rem) 0; }
+	.flow h2, .flow h3 { color: #fff7e6; }
+	.flow .eyebrow { color: var(--amber-soft); }
+	.steps { list-style: none; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); counter-reset: none; }
+	.steps li { border-left: 2px solid var(--teal); padding-left: 1rem; }
+	.steps p { color: #c8d4e0; font-size: 0.97rem; margin: 0; }
+	.num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--amber); color: var(--navy-900); font-weight: 750; margin-bottom: 0.6rem; }
+	.shot { margin: 1.6rem 0 1.4rem; }
+	.shot img { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #d7cdb8; }
+	.shot figcaption { font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.7rem; max-width: 70ch; }
+	.status { background: #fffdf8; border-radius: var(--radius); padding: 1.3rem 1.5rem; border: 1px solid #e4dccb; max-width: 74ch; }
+	.status ul { margin: 0.4rem 0 0; padding-left: 1.2rem; color: var(--ink-soft); }
+	.foot { border-top: 1px solid #e4dccb; padding: 2rem 0; font-size: 0.92rem; color: var(--ink-soft); }
+	.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; }
+	.foot p { margin: 0; }
+	@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
+</style>

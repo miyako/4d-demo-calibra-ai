@@ -1,0 +1,255 @@
+{
+	"suite": "Calibra acceptance",
+	"started": "2026-12-27T00:00:00 08:49:36",
+	"finished": "2026-12-27T00:00:00 08:49:38",
+	"total": 46,
+	"passed": 46,
+	"failed": 0,
+	"seed": {
+		"seeded": true,
+		"error": false,
+		"reason": "Seed version 1 applied.",
+		"counts": {
+			"customers": 3,
+			"technicians": 3,
+			"standards": 6,
+			"procedures": 4,
+			"instruments": 6,
+			"calibrations": 8,
+			"measurements": 40,
+			"certificates": 3
+		}
+	},
+	"results": [
+		{
+			"name": "seed applies to an empty database",
+			"pass": true,
+			"detail": "Seed version 1 applied."
+		},
+		{
+			"name": "seed counts",
+			"pass": true,
+			"detail": "{\"customers\":3,\"technicians\":3,\"standards\":6,\"procedures\":4,\"instruments\":6,\"calibrations\":8,\"measurements\":40,\"certificates\":3}"
+		},
+		{
+			"name": "combined standard uncertainty",
+			"pass": true,
+			"detail": "0.0008504900548115"
+		},
+		{
+			"name": "expanded uncertainty uses coverage factor",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "decision pass",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "decision guard band",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "decision fail",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "next due date is 12 months later",
+			"pass": true,
+			"detail": "2027-10-14T00:00:00"
+		},
+		{
+			"name": "second seed is not applied",
+			"pass": true,
+			"detail": "Calibration jobs already exist. The seed was not applied again and no data was changed."
+		},
+		{
+			"name": "second seed leaves counts unchanged",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "seeded job is certified",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "seeded job status",
+			"pass": true,
+			"detail": "certified"
+		},
+		{
+			"name": "certificate CAL-2026-0001 exists",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "snapshot keeps five points",
+			"pass": true,
+			"detail": "5"
+		},
+		{
+			"name": "snapshot overall result",
+			"pass": true,
+			"detail": "pass"
+		},
+		{
+			"name": "job has all readings before certification",
+			"pass": true,
+			"detail": "5"
+		},
+		{
+			"name": "open job certifies",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "certificate number follows the sequence",
+			"pass": true,
+			"detail": "CAL-2026-0004"
+		},
+		{
+			"name": "status is certified after issue",
+			"pass": true,
+			"detail": "certified"
+		},
+		{
+			"name": "instrument next due date moved 12 months",
+			"pass": true,
+			"detail": "2027-12-23T00:00:00"
+		},
+		{
+			"name": "second certification is rejected",
+			"pass": true,
+			"detail": "Job JOB-2026-0412 is certified. Only an open job can be certified, and a certified job is never certified twice."
+		},
+		{
+			"name": "no second certificate is written",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "incomplete job is rejected",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "missing points are named",
+			"pass": true,
+			"detail": "Point 4 has no reading. Point 5 has no reading."
+		},
+		{
+			"name": "incomplete job stays open",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "expired standard blocks certification",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "expired standard is named",
+			"pass": true,
+			"detail": "Reference standard STD-T-02 expired on 2026-11-30T00:00:00 and cannot support point 1. Reference standard STD-T-02 expired on 2026-11-30T00:00:00 and cannot support point 2. Reference standard STD-T-02 expired on 2026-11-30T00:00:00 and cannot support point 3. Reference standard STD-T-02 expired on 2026-11-30T00:00:00 and cannot support point 4. Point 4 falls in the guard band and needs technical review. Reference standard STD-T-02 expired on 2026-11-30T00:00:00 and cannot support point 5."
+		},
+		{
+			"name": "empty job has no readings",
+			"pass": true,
+			"detail": "0"
+		},
+		{
+			"name": "all points of job 0413 have readings",
+			"pass": true,
+			"detail": "5"
+		},
+		{
+			"name": "collision certificate saved",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "certification fails on duplicate number",
+			"pass": true,
+			"detail": "Duplicated key: CAL-2026-0006 on field certNumber of table Certificates"
+		},
+		{
+			"name": "job stays open after rollback",
+			"pass": true,
+			"detail": "open"
+		},
+		{
+			"name": "no certificate linked to the job after rollback",
+			"pass": true,
+			"detail": "0"
+		},
+		{
+			"name": "certificate count only grew by the collision record",
+			"pass": true,
+			"detail": "5"
+		},
+		{
+			"name": "instrument due date unchanged after rollback",
+			"pass": true,
+			"detail": "set by the certified job 0402, not by the rolled-back job 0413"
+		},
+		{
+			"name": "reading on certified job is rejected",
+			"pass": true,
+			"detail": "Job JOB-2026-0401 is certified. Readings can only change while a job is open."
+		},
+		{
+			"name": "reading beyond range is rejected",
+			"pass": true,
+			"detail": "Job JOB-2026-0412 is certified. Readings can only change while a job is open."
+		},
+		{
+			"name": "rejected reading is not stored",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "duplicate customer code is rejected",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "no duplicate customer was stored",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "certificates with a snapshot were printed",
+			"pass": true,
+			"detail": "4 of 4"
+		},
+		{
+			"name": "tutorial has five steps",
+			"pass": true,
+			"detail": "5"
+		},
+		{
+			"name": "step numbers are clamped",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "progress resumes at the saved step",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "start over resets progress to step 1",
+			"pass": true,
+			"detail": ""
+		},
+		{
+			"name": "tutorial leaves every job unchanged",
+			"pass": true,
+			"detail": ""
+		}
+	]
+}

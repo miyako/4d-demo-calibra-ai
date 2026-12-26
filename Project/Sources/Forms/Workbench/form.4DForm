@@ -1,0 +1,284 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 1120,
+	"height": 700,
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"windowTitle": "Calibra — Calibration workbench",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"brandText": {
+					"type": "text",
+					"left": 16,
+					"top": 12,
+					"width": 440,
+					"height": 28,
+					"text": "Calibra · calibration workbench"
+				},
+				"jobList": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.jobs",
+					"currentItemSource": "Form.selectedJob",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"left": 16,
+					"top": 52,
+					"width": 440,
+					"height": 552,
+					"method": "ObjectMethods/jobList.4dm",
+					"events": [
+						"onSelectionChange"
+					],
+					"columns": [
+						{
+							"name": "colJob",
+							"dataSource": "This.jobNumber",
+							"width": 112,
+							"minWidth": 100,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrJob",
+								"text": "Job",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colInstrument",
+							"dataSource": "This.instrument",
+							"width": 96,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrInstrument",
+								"text": "Instrument",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colStatus",
+							"dataSource": "This.status",
+							"width": 76,
+							"minWidth": 60,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrStatus",
+								"text": "Status",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colReadings",
+							"dataSource": "This.readings",
+							"width": 72,
+							"minWidth": 60,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrReadings",
+								"text": "Readings",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colOutcome",
+							"dataSource": "This.outcome",
+							"width": 64,
+							"minWidth": 50,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrOutcome",
+								"text": "Outcome",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"headline": {
+					"type": "text",
+					"left": 480,
+					"top": 52,
+					"width": 620,
+					"height": 24,
+					"text": "Select a job"
+				},
+				"headerDetail": {
+					"type": "text",
+					"left": 480,
+					"top": 80,
+					"width": 620,
+					"height": 44,
+					"text": "Select a job to see its measurement points."
+				},
+				"pointList": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.points",
+					"currentItemSource": "Form.selectedPoint",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"left": 480,
+					"top": 132,
+					"width": 620,
+					"height": 392,
+					"method": "ObjectMethods/pointList.4dm",
+					"events": [
+						"onDataChange"
+					],
+					"columns": [
+						{
+							"name": "colPoint",
+							"dataSource": "This.pointNo",
+							"width": 46,
+							"minWidth": 44,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrPoint",
+								"text": "Point",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colNominal",
+							"dataSource": "This.nominal",
+							"width": 80,
+							"minWidth": 70,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrNominal",
+								"text": "Nominal",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colStandard",
+							"dataSource": "This.standard",
+							"width": 94,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrStandard",
+								"text": "Standard",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colReading",
+							"dataSource": "This.reading",
+							"width": 116,
+							"minWidth": 100,
+							"enterable": true,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrReading",
+								"text": "Reading (enter)",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colError",
+							"dataSource": "This.error",
+							"width": 86,
+							"minWidth": 70,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrError",
+								"text": "Error",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colExpandedU",
+							"dataSource": "This.expandedU",
+							"width": 96,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrExpandedU",
+								"text": "U (k=2)",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colDecision",
+							"dataSource": "This.decision",
+							"width": 78,
+							"minWidth": 60,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrDecision",
+								"text": "Decision",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"certifyBtn": {
+					"type": "button",
+					"left": 900,
+					"top": 620,
+					"width": 200,
+					"height": 32,
+					"text": "Certify job",
+					"method": "ObjectMethods/certifyBtn.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"messageText": {
+					"type": "text",
+					"left": 150,
+					"top": 620,
+					"width": 730,
+					"height": 40,
+					"text": ""
+				},
+				"tutorialBtn": {
+					"type": "button",
+					"left": 16,
+					"top": 620,
+					"width": 120,
+					"height": 32,
+					"text": "Tutorial",
+					"method": "ObjectMethods/tutorialBtn.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}

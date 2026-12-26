@@ -1,0 +1,282 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 595,
+	"height": 842,
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"markerHeader": 0,
+	"markerBody": 842,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Calibration certificate",
+	"destination": "detailPrinter",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"docTitle": {
+					"type": "text",
+					"left": 40,
+					"top": 36,
+					"width": 515,
+					"height": 34,
+					"text": "Calibration certificate"
+				},
+				"docSubtitle": {
+					"type": "text",
+					"left": 40,
+					"top": 70,
+					"width": 515,
+					"height": 18,
+					"text": "Calibra demonstration · synthetic data · not a laboratory certificate"
+				},
+				"certNumber": {
+					"type": "input",
+					"left": 40,
+					"top": 100,
+					"width": 515,
+					"height": 22,
+					"dataSource": "Form.certNumber",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"issuedLine": {
+					"type": "input",
+					"left": 40,
+					"top": 122,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.issuedLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"customerLine": {
+					"type": "input",
+					"left": 40,
+					"top": 160,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.customerLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"instrumentLine": {
+					"type": "input",
+					"left": 40,
+					"top": 180,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.instrumentLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"specLine": {
+					"type": "input",
+					"left": 40,
+					"top": 200,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.specLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"jobLine": {
+					"type": "input",
+					"left": 40,
+					"top": 230,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.jobLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"procedureLine": {
+					"type": "input",
+					"left": 40,
+					"top": 250,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.procedureLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"conditionsLine": {
+					"type": "input",
+					"left": 40,
+					"top": 270,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.conditionsLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"pointsList": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.points",
+					"resizingMode": "legacy",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"left": 40,
+					"top": 310,
+					"width": 515,
+					"height": 150,
+					"columns": [
+						{
+							"name": "pcPoint",
+							"dataSource": "This.pointNo",
+							"width": 44,
+							"minWidth": 40,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrPoint",
+								"text": "Point",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcNominal",
+							"dataSource": "This.nominal",
+							"width": 74,
+							"minWidth": 74,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrNominal",
+								"text": "Nominal",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcReading",
+							"dataSource": "This.reading",
+							"width": 84,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrReading",
+								"text": "Reading",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcError",
+							"dataSource": "This.error",
+							"width": 80,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrError",
+								"text": "Error",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcU",
+							"dataSource": "This.expandedU",
+							"width": 84,
+							"minWidth": 80,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrU",
+								"text": "U (k=2)",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcStd",
+							"dataSource": "This.standard",
+							"width": 84,
+							"minWidth": 50,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrStd",
+								"text": "Standard",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "pcDecision",
+							"dataSource": "This.decision",
+							"width": 65,
+							"minWidth": 50,
+							"enterable": false,
+							"truncateMode": "none",
+							"header": {
+								"name": "pcHdrDecision",
+								"text": "Decision",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"outcomeLine": {
+					"type": "input",
+					"left": 40,
+					"top": 480,
+					"width": 515,
+					"height": 22,
+					"dataSource": "Form.outcomeLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"statement": {
+					"type": "text",
+					"left": 40,
+					"top": 520,
+					"width": 515,
+					"height": 120,
+					"text": "The results above apply only to the instrument identified on this certificate, at the calibration date and ambient conditions stated. Expanded uncertainty is stated with coverage factor k = 2. A point is judged 'pass' only when its whole uncertainty interval lies inside the tolerance; 'fail' only when the whole interval lies outside it. This certificate was generated from the application's stored snapshot taken at the moment of issue. The snapshot is never recalculated."
+				},
+				"footer": {
+					"type": "input",
+					"left": 40,
+					"top": 790,
+					"width": 515,
+					"height": 18,
+					"dataSource": "Form.footerLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}
