@@ -14,10 +14,10 @@ const flow = [
 	["Issue the certificate", "A sequential number, the status change and the next due date are written in one transaction."],
 ];
 const features = [
-	["Calibration workbench", "A job list with live outcomes, and a point grid where readings are entered, validated and saved one by one."],
-	["Instrument history", "Jobs, certificates and due dates stay linked to each serial number. A voided job is kept for the record."],
-	["Measurement uncertainty", "Combined standard uncertainty from the reference standard and the display resolution, expanded with k = 2."],
-	["Controlled certificates", "Certified records are never changed. Corrections need a new job, so history is never overwritten."],
+	["Calibration workbench", "A job list with live outcomes, and a point grid where readings are entered, validated and saved one by one.", "feature-workbench.png", "A laboratory bench with a stack of job sheets, a brass pressure dial and a measuring rule, drawn in navy and teal."],
+	["Instrument history", "Jobs, certificates and due dates stay linked to each serial number. A voided job is kept for the record.", "feature-history.png", "A teal timeline of record cards, ending in one amber card for the next due date."],
+	["Measurement uncertainty", "Combined standard uncertainty from the reference standard and the display resolution, expanded with k = 2.", "feature-uncertainty.png", "A bell-shaped distribution in teal between two amber tolerance limits, with the interval shaded."],
+	["Controlled certificates", "Certified records are never changed. Corrections need a new job, so history is never overwritten.", "feature-certificate.png", "An issued certificate on warm paper with an amber wax seal and a teal ribbon."],
 ];
 ---
 <Base
@@ -66,8 +66,12 @@ const features = [
 			<p class="eyebrow">What it does</p>
 			<h2 id="features-title">Four things a calibration lab needs to get right.</h2>
 			<ul class="cards">
-				{features.map(([title, text]) => (
-					<li class="card"><h3>{title}</h3><p>{text}</p></li>
+				{features.map(([title, text, image, alt]) => (
+					<li class="card">
+						<img class="card-art" src={`${base}images/${image}`} alt={alt} width="1184" height="880" loading="lazy" />
+						<h3>{title}</h3>
+						<p>{text}</p>
+					</li>
 				))}
 			</ul>
 		</section>
@@ -132,7 +136,8 @@ const features = [
 	.small { font-size: 0.9rem; }
 	.features, .workbench { padding: clamp(3rem, 6vw, 5rem) 0; }
 	.cards { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-	.card { background: #fffdf8; border-radius: var(--radius); padding: 1.4rem; border: 1px solid #e4dccb; }
+	.card { background: #fffdf8; border-radius: var(--radius); padding: 1.2rem 1.4rem 1.4rem; border: 1px solid #e4dccb; }
+	.card-art { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem; }
 	.card h3 { color: var(--navy-800); }
 	.card p { color: var(--ink-soft); margin: 0; }
 	.flow { background: var(--navy-800); color: #e6edf4; padding: clamp(3rem, 6vw, 5rem) 0; }
